@@ -1,4 +1,4 @@
-" Denis@20260408
+" Denis@20260504
 "============ GENERAL  ============
 set nocompatible
 let $LANG = 'en_US'
@@ -134,13 +134,14 @@ if has('gui_running')
     inoremap <silent> <C-H> <C-O>:promptrepl<CR>
     cnoremap <silent> <C-H> <C-C>:promptrepl<CR>
 
-    if len(globpath(&rtp, 'colors/' .  'solarized.vim', 0, 1)) > 0
-        let g:solarized_contrast="high"    "default value is normal
-        let g:solarized_visibility="high"    "default value is normal
-        colorscheme solarized
-    else
-        colorscheme lunaperche
-    endif
+
+    let g:solarized_contrast="high"    "default value is normal
+    let g:solarized_visibility="high"    "default value is normal
+
+    silent! colorscheme solarized
+    if v:errmsg !=# ''
+        colorscheme morning "lunaperche
+    endif   
     set background=light
 
     highlight SpecialKey guibg=gray90  guifg=gray
@@ -159,7 +160,7 @@ else
     let &t_SR = "\e[3 q"
     let &t_SI = "\e[0 q" 
 
-    colorscheme lunaperche
+    colorscheme morning "lunaperche
     "set background=dark
     set background=light
 endif
@@ -200,19 +201,19 @@ map <silent> <leader>4 <ESC>:e %:h<cr>
 map <silent> <S-F4> <ESC>:bd<cr>
 map <silent> <C-TAB> <ESC>:tabn<cr> 
 "tools
-map <silent> <F5> <ESC>
-map <silent> <leader>5 <ESC>
-map <silent> <C-F5> <ESC>
+map <silent> <F5> <ESC>:VimwikiIndex<CR>
+map <silent> <leader>5 <ESC>:VimwikiIndex<CR>
+map <silent> <C-F5> <ESC>:cal VimwikiBackupGit()<CR>
 map <silent> <S-F5> <ESC>:cal CommitGit() <CR>
-map <silent> <M-F5> <ESC> 
+map <silent> <M-F5> <ESC>:VimwikiRenumberAllLists<CR> 
 map <silent> <F6> <ESC>:set filetype=markdown<CR>i
 map <silent> <leader>6 <ESC>:set filetype=markdown<CR>i
 map <silent> <S-F6> <ESC>gwipvip_j
 imap <silent> <S-F6> <ESC>gwipvip_j i
 imap <silent> <F6> <ESC>gwipvip_j i
-map <silent> <M-F6> <ESC>:cal PandocMarkdownToHtml()<CR>
-imap <silent> <M-F6> <ESC>:cal PandocMarkdownToHtml()<CR>
-map <silent> <C-F6> <ESC>
+map <silent> <C-F6> <ESC>:cal PandocMarkdownToHtml()<CR>
+imap <silent> <C-F6> <ESC>:cal PandocMarkdownToHtml()<CR>
+map <silent> <M-F6> <ESC>:Vimwiki2HTMLBrowse<CR>
 "spelling
 map <silent> <F7> <Esc>:call ChangeSpellLang()<CR>
 map <silent> <leader>7 <Esc>:call ChangeSpellLang()<CR>
@@ -220,6 +221,9 @@ map <silent> <C-F7> <ESC>:tselect <TAB>
 "encoding
 map <silent> <F8> :emenu Encoding.<TAB>
 map <silent> <leader>8 :emenu Encoding.<TAB>
+map <silent> <C-F8> <ESC>:set ft=markdown<CR> 
+map <silent> <M-F8> <ESC>:set ft=vimwiki<CR>
+map <silent> <S-F8> <ESC>:%! pandoc --from=vimwiki --to=markdown<CR>
 "options
 map <silent> <F9> :cal ShowOption()<CR>
 map <silent> <leader>9 :cal ShowOption()<CR>
@@ -262,36 +266,69 @@ map т n
 map ь m
 
 " для vim 9.0, 9.1 -- "map <S-Й> Q" etc
-map Й Q
-map Ц W
-map У E
-map К R
-map Е T
-map Н Y
-map Г U
-map Ш I
-map Щ O
-map З P
-map Х {
-map Ъ }
-map Ф A
-map Ы S
-map В D
-map А F
-map П G
-map Р H
-map О J
-map Л K
-map Д L
-map Ж :
-map Э "
-map Я Z
-map Ч X
-map С C
-map М V
-map И B
-map Т N
-map Ь M
+if v:version >= 902
+    map Й Q
+    map Ц W
+    map У E
+    map К R
+    map Е T
+    map Н Y
+    map Г U
+    map Ш I
+    map Щ O
+    map З P
+    map Х {
+    map Ъ }
+    map Ф A
+    map Ы S
+    map В D
+    map А F
+    map П G
+    map Р H
+    map О J
+    map Л K
+    map Д L
+    map Ж :
+    map Э "
+    map Я Z
+    map Ч X
+    map С C
+    map М V
+    map И B
+    map Т N
+    map Ь M
+else
+    map <S-Й> Q
+    map <S-Ц> W
+    map <S-У> E
+    map <S-К> R
+    map <S-Е> T
+    map <S-Н> Y
+    map <S-Г> U
+    map <S-Ш> I
+    map <S-Щ> O
+    map <S-З> P
+    map <S-Х> {
+    map <S-Ъ> }
+    map <S-Ф> A
+    map <S-Ы> S
+    map <S-В> D
+    map <S-А> F
+    map <S-П> G
+    map <S-Р> H
+    map <S-О> J
+    map <S-Л> K
+    map <S-Д> L
+    map <S-Ж> :
+    map <S-Э> "
+    map <S-Я> Z
+    map <S-Ч> X
+    map <S-С> C
+    map <S-М> V
+    map <S-И> B
+    map <S-Т> N
+    map <S-Ь> M
+endif
 
 map <C-й> <C-q>
 map <C-ц> <C-w>
@@ -327,10 +364,10 @@ map <C-ь> <C-m>
 
 "========== FUNCTIONS =============
 function Help()
-  echon "   | F2 - Jump | F3 - Max  | F4 - Open  | F5 - [Wiki]  | F6 - MD/Frm  | F7 - Spell | F8 - Enc | F9 - Menu |\n"
-  echon " C-| F2 - Set  | F3 - Norm | F4 - ClsW  | F5 - [Bckp]  | F6 - [wHTML] | F7 - Tag   | F8 -     | F9 -      |\n"
-  echon " S-| F2 -      | F3 - 2tab | F4 - DelB  | F5 - Git     | F6 - Frm     | F7 -       | F8 -     | F9 -      |\n"
-  echon " M-| F2 - Remv | F3 - NewT | F4 - Close | F5 - [Renum] | F6 - pHTML   | F7 -       | F8 -     | F9 -      |\n"
+  echon "   | F2 - Jump | F3 - Max  | F4 - Open  | F5 - [Wiki]  | F6 - MD/Frmt | F7 - Spell | F8 - Enc   | F9 - Menu |\n"
+  echon " C-| F2 - Set  | F3 - Norm | F4 - ClsW  | F5 - [Bckp]  | F6 - pHTML   | F7 - Tag   | F8 - MD    | F9 -      |\n"
+  echon " S-| F2 -      | F3 - 2tab | F4 - DelB  | F5 - Git     | F6 - Frmt    | F7 -       | F8 - Wk2Md | F9 -      |\n"
+  echon " M-| F2 - Remv | F3 - NewT | F4 - Close | F5 - [Renum] | F6 - [wHTML] | F7 -       | F8 - Wiki  | F9 -      |\n"
   echon "| M-o - show /hide    |  C-TAB - next win | :set ff=unix       | qa/q - rec macro        |  @a - exec macro |\n"
   echon "| C-^ - switch lang   |  C-H - srch/repl  | :set bg=dark/light | :%s/aa/bb/igc - replace | :ter - terminal  |\n"
   echon "| gwipvip_j - justify | :tab ball - 2tabs | :tabe - ed in tab  | gt/gT -  tabs           | :bd  - close buf |\n" 
@@ -431,7 +468,6 @@ let g:nodejs_complete_config = {
 au BufNewFile,BufRead *.gsp set filetype=jsp
 au BufRead,BufNewFile *.puml,*.uml,*.plantuml set filetype=plantuml
 au BufRead,BufNewFile *.go set filetype=go
-au Filetype plantuml let &l:makeprg=s:makecommand
 au BufRead,BufNewFile *.kt,*.kts,*.jet  set filetype=kotlin
 au BufNewFile,BufFilePRe,BufRead *.wiki set filetype=vimwiki
 au FileType javascript setlocal omnifunc=javascriptcomplete#CompleteJS
@@ -443,5 +479,130 @@ set foldmethod=syntax
 "syntax indent 
 set foldlevel=20 "open folds
 "  ________________________________________ CUT HERE _____________________________________
+"rust >>
+let g:racer_cmd = "racer"
+let g:rustfmt_autosave = 1
+let g:racer_experimental_completer = 1
+autocmd FileType rust nmap gd <Plug>(rust-def)
+autocmd FileType rust nmap gs <Plug>(rust-def-split)
+autocmd FileType rust nmap gx <Plug>(rust-def-vertical)
+autocmd FileType rust nmap <leader>gd <Plug>(rust-doc)
+"rust <<
+
+" wiki >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+augroup EncryptedWiki
+  autocmd!
+  autocmd BufRead,BufNewFile,BufReadPre,FileReadPre *.wiki setl key=
+augroup END
+
+function! VimwikiBackupGit() abort
+  new
+  silent execute 'r! c: && cd C:\Users\demo0813\vimwiki\ && git add --all && git commit -m "Backup" && git push'
+endfunction
+
+let wiki_main = { 'auto_tags': 1,'auto_generate_tags': 1}
+let wiki_main.path = '~/vimwiki/'
+let wiki_main.nested_syntaxes = {'ts':'typescript','cfg':'conf' , 'sh': 'sh', 'python': 'python', 'c++': 'cpp', 'java':'java', 'js':'javascript','scala':'scala','go':'go','rust':'rust'}
+let wiki_main.syntax='markdown'
+
+let wiki_bckp = { 'auto_tags': 0,'auto_generate_tags': 0}
+let wiki_bckp.path = 'f:/vimwiki/'
+let wiki_bckp.nested_syntaxes = {'ts':'typescript','cfg':'conf' , 'sh': 'sh', 'python': 'python', 'c++': 'cpp', 'java':'java', 'js':'javascript','scala':'scala','go':'go','rust':'rust'}
+let wiki_bckp.syntax='markdown'
+
+let wiki_bckplnx = { 'auto_tags': 0,'auto_generate_tags': 0}
+let wiki_bckplnx.path = '/media/denis/backup/vimwiki/'
+let wiki_bckplnx.nested_syntaxes = {'ts':'typescript', 'cfg':'conf' ,'sh': 'sh', 'python': 'python', 'c++': 'cpp', 'java':'java', 'js':'javascript','scala':'scala','go':'go','rust':'rust'}
+let wiki_bckplnx.syntax='markdown'
+
+let wiki_book = { 'auto_tags': 0,'auto_generate_tags': 0}
+let wiki_book.path = '~/vimwiki/Books'
+let wiki_book.path_html = '~/vimwiki_html/Books_html'
+let wiki_book.ext="md"
+let wiki_book.syntax='markdown'
+let wiki_book.automatic_nested_syntaxes=1
+"let wiki_book.custom_wiki2html='pandoc'
+"let wiki_book.custom_wiki2html_args='-f markdown -t html -o "%:p.html" "%:p"'
+let wiki_book.automatic_nested_syntaxes=1
+
+let g:vimwiki_list = [wiki_main,wiki_book,wiki_bckp]
+let g:vimwiki_folding='syntax' "'expr' "'list'  "'syntax'
+let g:vimwiki_global_ext = 0
+let g:vimwiki_markdown_link_ext = 1
+
+function! VimwikiLinkHandler(link)
+    "   1) [[file://\\Ftp\ftp\Corp\Product\Projects\]]
+    "   2) [[tms:JPGENH-4464]]
+    "   3) [[psup:DP-13387]]
+    let link = a:link
+    let handle = 0
+    let web = 1
+    let expl='!xdg-open '
+    let browser='!google-chrome '
+    if has("win32")
+        let expl='silent !start explorer.exe '
+        let browser='silent !start '
+    endif
+    if link =~# '^file://'
+        let handle = 1
+        let web = 0
+        let link = link[7:]
+        let link_infos = vimwiki#base#resolve_link(link)
+    elseif link =~# '^http://'
+        let handle = 1
+        let web = 1
+        let link_infos = vimwiki#base#resolve_link(link)
+    elseif link =~# '^https://'
+        let handle = 1
+        let web = 1
+        let link_infos = vimwiki#base#resolve_link(link)
+    elseif link =~# '^tms:'
+        let handle = 1
+        let link = link[4:]
+        let link_infos = vimwiki#base#resolve_link(link)
+        let link = 'https://tms.netcracker.com/browse/' . link
+    elseif link =~# '^psup:'
+        let handle = 1 
+        let link = link[5:]
+        let link_infos = vimwiki#base#resolve_link(link)
+        let link = 'http://psup.netcracker.com/browse/' . link
+    elseif link =~# '^a:'
+        let handle = 1 
+        let link = link[2:]
+        let link_infos = vimwiki#base#resolve_link(link)
+        let link = 'https://amtms.austromyrtus.ru/browse/' . link
+    elseif link =~# '^gts:'
+        let handle = 1 
+        let link = link[4:]
+        let link_infos = vimwiki#base#resolve_link(link)
+        let link = 'https://gts.netcracker.com/servicedesk/customer/portal/36/' . link
+    elseif link =~# '^wx:'
+        let handle = 1 
+        let web = 0
+        let link = link[3:]
+        let link_infos = vimwiki#base#resolve_link(link)
+        let link = 'webexteams://im?space=' . link
+    elseif link =~# '^cred:'
+        let link_infos={'filename':'xxx'}
+        let handle = 1 
+        let web = -1
+    endif
+    if handle
+        if link_infos.filename == ''
+           echomsg 'Vimwiki Error: Unable to resolve link!'
+           return 0
+        endif
+        if web == 1 
+           exe expl . link
+        elseif web == 0 
+           exe  browser . link
+        endif
+        return 1
+    else
+        return 0
+    endif
+endfunction
+" wiki <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 "============= >> EOF<< ============
