@@ -1,4 +1,5 @@
-" Denis@20260504
+" Denis@20261127
+" wget https://tinyurl.com/denis0x4d-vimrc
 "============ GENERAL  ============
 set nocompatible
 let $LANG = 'en_US'
