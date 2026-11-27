@@ -1,4 +1,7 @@
-" Denis@20260504
+" Denis@20261127
+" wget https://tinyurl.com/denis0x4d-vimrc 
+" curl -L -o vimrc https://tinyurl.com/denis0x4d-vimrc
+"
 "============ GENERAL  ============
 set nocompatible
 let $LANG = 'en_US'
@@ -417,10 +420,9 @@ function! CommitGit() abort
 endfunction
 
 function! PandocMarkdownToHtml() abort
-  let l:infile  = expand('%:p')        " полный путь к текущему файлу
-  let l:outfile = expand('%:p:r') . '.html'  " имя без расширения + .html
+  let l:outfile =expand(vimwiki#vars#get_wikilocal('path_html').expand('%:t:r').'.html')
   let l:browser = has('win32') ? '!start ' : 'xdg-open '
-  silent execute system('pandoc -f markdown -t html -o ' . shellescape(l:outfile), getline(1,'$'))
+  silent execute system( 'pandoc -f markdown -t html -o '.shellescape(l:outfile), getline(1,'$'))
   silent execute browser.shellescape(l:outfile, 1)
 endfunction
 
