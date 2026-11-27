@@ -1,5 +1,4 @@
-" Denis@20261127
-" wget https://tinyurl.com/denis0x4d-vimrc
+" Denis@20260504
 "============ GENERAL  ============
 set nocompatible
 let $LANG = 'en_US'
@@ -365,10 +364,10 @@ map <C-ь> <C-m>
 
 "========== FUNCTIONS =============
 function Help()
-  echon "   | F2 - Jump | F3 - Max  | F4 - Open  | F5 - [Wiki]  | F6 - MD/Frmt | F7 - Spell | F8 - Enc   | F9 - Menu |\n"
-  echon " C-| F2 - Set  | F3 - Norm | F4 - ClsW  | F5 - [Bckp]  | F6 - pHTML   | F7 - Tag   | F8 - MD    | F9 -      |\n"
-  echon " S-| F2 -      | F3 - 2tab | F4 - DelB  | F5 - Git     | F6 - Frmt    | F7 -       | F8 - Wk2Md | F9 -      |\n"
-  echon " M-| F2 - Remv | F3 - NewT | F4 - Close | F5 - [Renum] | F6 - [wHTML] | F7 -       | F8 - Wiki  | F9 -      |\n"
+  echon "   | F2 - Jump | F3 - Max  | F4 - Open  | F5 - Wiki  | F6 - MD/Frmt | F7 - Spell | F8 - Enc   | F9 - Menu |\n"
+  echon " C-| F2 - Set  | F3 - Norm | F4 - ClsW  | F5 - Bckp  | F6 - m2HTML  | F7 - Tag   | F8 - MD    | F9 -      |\n"
+  echon " S-| F2 -      | F3 - 2tab | F4 - DelB  | F5 - Git   | F6 - Jstfy   | F7 -       | F8 - Wk2Md | F9 -      |\n"
+  echon " M-| F2 - Remv | F3 - NewT | F4 - Close | F5 - Renum | F6 - w2HTML  | F7 -       | F8 - Wiki  | F9 -      |\n"
   echon "| M-o - show /hide    |  C-TAB - next win | :set ff=unix       | qa/q - rec macro        |  @a - exec macro |\n"
   echon "| C-^ - switch lang   |  C-H - srch/repl  | :set bg=dark/light | :%s/aa/bb/igc - replace | :ter - terminal  |\n"
   echon "| gwipvip_j - justify | :tab ball - 2tabs | :tabe - ed in tab  | gt/gT -  tabs           | :bd  - close buf |\n" 
@@ -424,8 +423,8 @@ function! PandocMarkdownToHtml() abort
   if has("win32")
     let browser='!start '
   endif 
-  silent execute '!pandoc -f markdown -t html -o '.shellescape(l:outfile, 1).' '.shellescape(l:infile, 1)
-  silent execute  browser.shellescape(l:outfile, 1)
+  silent execute system('pandoc -f markdown -t html -o ' . shellescape(l:outfile), getline(1,'$'))
+  silent execute browser.shellescape(l:outfile, 1)
 endfunction
 
 fun! s:LargeFile(force,fname)
@@ -607,3 +606,4 @@ endfunction
 " wiki <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 "============= >> EOF<< ============
+
