@@ -1,4 +1,4 @@
-" Denis@20261127
+" Denis@20261201
 " wget https://tinyurl.com/denis0x4d-vimrc 
 " curl -L -o vimrc https://tinyurl.com/denis0x4d-vimrc
 "
@@ -129,7 +129,7 @@ if has('gui_running')
     "set insertmode
     set guioptions-=m
     set guioptions-=T
-    source $VIMRUNTIME/mswin.vim
+    " source $VIMRUNTIME/mswin.vim
 
     noremap <silent> <C-H> :promptrepl<CR>
     vnoremap <silent> <C-H> y:promptrepl <C-R>"<CR>
@@ -422,7 +422,7 @@ endfunction
 function! PandocMarkdownToHtml() abort
   let l:outfile =expand(vimwiki#vars#get_wikilocal('path_html').expand('%:t:r').'.html')
   let l:browser = has('win32') ? '!start ' : 'xdg-open '
-  silent execute system( 'pandoc -f markdown -t html -o '.shellescape(l:outfile), getline(1,'$'))
+  silent execute system( 'pandoc -f markdown+pipe_tables -t html -o '.shellescape(l:outfile), getline(1,'$'))
   silent execute browser.shellescape(l:outfile, 1)
 endfunction
 
