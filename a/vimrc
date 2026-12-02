@@ -130,7 +130,7 @@ if has('gui_running')
     "set insertmode
     set guioptions-=m
     set guioptions-=T
-    " source $VIMRUNTIME/mswin.vim
+    source $VIMRUNTIME/mswin.vim
 
     noremap <silent> <C-H> :promptrepl<CR>
     vnoremap <silent> <C-H> y:promptrepl <C-R>"<CR>
