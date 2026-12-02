@@ -1,4 +1,4 @@
-" Denis@20261202
+" Denis@20261201
 " wget https://tinyurl.com/denis0x4d-vimrc 
 " curl -L -o vimrc https://tinyurl.com/denis0x4d-vimrc
 "
@@ -26,7 +26,7 @@ endif
 set nolazyredraw
 set virtualedit=block
 set browsedir=buffer
-set clipboard+=unnamed
+"set clipboard+=unnamed
 "set clipboard=unnamedplus
 set backspace=indent,eol,start
 set linebreak
@@ -193,6 +193,8 @@ cmap <S-Insert> <C-R>+
 imap <silent> <C-S> <ESC>:w<CR>i
 map <silent> <C-S> :w<CR>
 map <C-Y> <C-R>
+map <S-DEL> dd
+imap <S-DEL> <esc>dd
 
 imap <silent> <C-S-Space> <C-P>
 "imap <silent> <C-S-Space> <C-X><C-U>
