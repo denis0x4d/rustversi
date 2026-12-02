@@ -190,6 +190,8 @@ imap <silent> <C-A> <ESC>ggVG
 vnoremap <C-Insert> "+y
 map <S-Insert> "+gP
 cmap <S-Insert> <C-R>+
+imap <silent> <C-S> <ESC>:w<CR>i
+map <silent> <C-S> :w<CR>
 
 imap <silent> <C-S-Space> <C-P>
 "imap <silent> <C-S-Space> <C-X><C-U>
