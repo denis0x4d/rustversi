@@ -1,4 +1,4 @@
-" Denis@20261201
+" Denis@20261216
 " wget https://tinyurl.com/denis0x4d-vimrc 
 " curl -L -o vimrc https://tinyurl.com/denis0x4d-vimrc
 "
@@ -193,6 +193,8 @@ cmap <S-Insert> <C-R>+
 imap <silent> <C-S> <ESC>:w<CR>i
 map <silent> <C-S> :w<CR>
 map <C-Y> <C-R>
+map <C-Z> u
+imap <C-Z> <C-O>u
 map <S-DEL> dd
 imap <S-DEL> <esc>dd
 
@@ -511,7 +513,7 @@ augroup END
 
 function! VimwikiBackupGit() abort
   new
-  silent execute 'r! c: && cd C:\Users\~\vimwiki\ && git add --all && git commit -m "Backup" && git push'
+  silent execute 'r! c: && cd C:\Users\demo0813\vimwiki\ && git add --all && git commit -m "Backup" && git push'
 endfunction
 
 let wiki_main = { 'auto_tags': 1,'auto_generate_tags': 1}
